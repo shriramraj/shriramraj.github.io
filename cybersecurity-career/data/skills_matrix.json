@@ -1,0 +1,82 @@
+{
+  "description": "Cross-reference: how each Okta skill domain and earned certification maps to each target company.",
+  "earned_certifications": [
+    { "name": "Okta Certified Professional", "month": "May 2026" },
+    { "name": "ISC2 CC", "month": "July 2026" },
+    { "name": "CompTIA CySA+", "month": "November 2026" }
+  ],
+  "matrix": [
+    {
+      "domain": "Identity & Access Management",
+      "mappings": {
+        "splunk":           { "relevance": "high",   "use_case": "IAM events (provisioning, group changes) are premium SIEM data — Splunk ES and UBA consume them directly." },
+        "crowdstrike":      { "relevance": "high",   "use_case": "Understanding normal user lifecycle is baseline for detecting lateral movement and insider threats." },
+        "palo-alto-networks": { "relevance": "medium", "use_case": "Prisma Access user-based policies can align with Okta group memberships via SAML assertions." },
+        "okta":             { "relevance": "high",   "use_case": "Core product domain — 100% direct transfer into every customer conversation." }
+      }
+    },
+    {
+      "domain": "Authentication Protocols (OAuth, OIDC, SAML, JWT)",
+      "mappings": {
+        "splunk":           { "relevance": "medium", "use_case": "Configure Splunk Add-on for Okta using SSWS/OAuth; build SOAR actions using token-based auth." },
+        "crowdstrike":      { "relevance": "medium", "use_case": "Build Fusion SOAR workflows that call Okta API (suspend user, reset MFA) as a response action." },
+        "palo-alto-networks": { "relevance": "high",   "use_case": "Configure Prisma Access with Okta as SAML IdP; build XSOAR integrations using OAuth." },
+        "okta":             { "relevance": "high",   "use_case": "Protocols are Okta's product surface — every customer demo and troubleshooting session involves them." }
+      }
+    },
+    {
+      "domain": "Security Controls (MFA, Adaptive Auth, Rate Limiting)",
+      "mappings": {
+        "splunk":           { "relevance": "medium", "use_case": "MFA failure patterns are prime SIEM signals — SPL rule: 5+ failures in 10 min = credential stuffing alert." },
+        "crowdstrike":      { "relevance": "high",   "use_case": "CrowdStrike ITP uses MFA as primary response action; Okta Adaptive Auth risk signals complement CrowdStrike behavioral analytics." },
+        "palo-alto-networks": { "relevance": "medium", "use_case": "Design Prisma Access policies requiring step-up MFA (via Okta) for sensitive network segments." },
+        "okta":             { "relevance": "high",   "use_case": "Security controls are Okta's core value prop — design sign-on policies, demo risk engine, architect device trust." }
+      }
+    },
+    {
+      "domain": "Zero Trust Architecture",
+      "mappings": {
+        "splunk":           { "relevance": "high",   "use_case": "Build Splunk dashboards tracking Zero Trust health: MFA adoption rate, device trust coverage, high-risk authentications." },
+        "crowdstrike":      { "relevance": "high",   "use_case": "Articulate how Okta adaptive auth + CrowdStrike device health signals combine to raise/lower ZTA score dynamically." },
+        "palo-alto-networks": { "relevance": "high",   "use_case": "Position Okta as the IdP in a Prisma Access Zero Trust deployment; explain the user verification chain." },
+        "okta":             { "relevance": "high",   "use_case": "Present the Zero Trust with Okta reference architecture to enterprise customers and prospects." }
+      }
+    },
+    {
+      "domain": "CySA+ — Threat Detection & Incident Response",
+      "mappings": {
+        "splunk":           { "relevance": "high",   "use_case": "CySA+ validates the analyst mindset Splunk detection roles require — write correlation rules, hunt threats, respond to incidents." },
+        "crowdstrike":      { "relevance": "high",   "use_case": "CySA+ threat detection knowledge + Okta IAM depth = uniquely qualified for Identity Threat Protection roles." },
+        "palo-alto-networks": { "relevance": "medium", "use_case": "Incident response knowledge informs XSOAR playbook design; vulnerability management applies to Prisma Cloud." },
+        "okta":             { "relevance": "high",   "use_case": "Differentiates as security-first IAM candidate — not just an admin, but a security engineer who chose identity." }
+      }
+    },
+    {
+      "domain": "ISC2 CC — Security Fundamentals",
+      "mappings": {
+        "splunk":           { "relevance": "medium", "use_case": "Security concepts and access control vocabulary; supports SIEM use case conversations with customers." },
+        "crowdstrike":      { "relevance": "medium", "use_case": "Network security and access control fundamentals; fills vocabulary gaps when discussing endpoint + identity." },
+        "palo-alto-networks": { "relevance": "medium", "use_case": "Network security fundamentals from CC bridge toward PAN's firewall-centric platform vocabulary." },
+        "okta":             { "relevance": "medium", "use_case": "Shows commitment to full security foundation beyond just IAM — valued for SE customer conversations." }
+      }
+    },
+    {
+      "domain": "Developer & API Skills (FastAPI, Python, JWT)",
+      "mappings": {
+        "splunk":           { "relevance": "medium", "use_case": "Write Splunk SOAR playbooks in Python that call Okta API to suspend users on high-severity alerts." },
+        "crowdstrike":      { "relevance": "medium", "use_case": "Build Fusion SOAR workflows: on identity threat detection → call Okta API to reset sessions and force MFA re-enrollment." },
+        "palo-alto-networks": { "relevance": "high",   "use_case": "XSOAR integration development is Python/REST — alien-okta-app experience is directly transferable." },
+        "okta":             { "relevance": "high",   "use_case": "alien-okta-app is live portfolio proof of API-level integration; differentiates from admin-only candidates." }
+      }
+    },
+    {
+      "domain": "Automation & Compliance",
+      "mappings": {
+        "splunk":           { "relevance": "medium", "use_case": "Translate Okta Workflow patterns into Splunk SOAR playbook design." },
+        "crowdstrike":      { "relevance": "medium", "use_case": "Design automated response: Falcon Identity alert → Okta suspend → Slack notify → ServiceNow ticket." },
+        "palo-alto-networks": { "relevance": "high",   "use_case": "Okta Workflows experience maps 1:1 to XSOAR; the event-driven trigger/action paradigm is identical." },
+        "okta":             { "relevance": "high",   "use_case": "Demo automated offboarding: HR event → Okta Workflow → deprovision apps → log to SIEM." }
+      }
+    }
+  ]
+}

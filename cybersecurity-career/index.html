@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cybersecurity Career — Shriram Rajasekar</title>
+  <meta name="description" content="Mapping Okta What's Next IAM experience and 2026 certifications to target roles at Splunk, CrowdStrike, Palo Alto Networks, and Okta.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-primary:   #0a0a12;
+      --bg-secondary: #0e0e1a;
+      --bg-card:      rgba(255,255,255,0.04);
+      --bg-card-hover:rgba(255,255,255,0.07);
+      --glass-border: rgba(255,255,255,0.1);
+      --gradient-main: linear-gradient(135deg,#4f46e5,#9333ea,#dc2626);
+      --accent-blue:  #6366f1;
+      --accent-purple:#a855f7;
+      --accent-green: #34d399;
+      --accent-amber: #fbbf24;
+      --text-primary: #f4f4f8;
+      --text-secondary:#a1a1b5;
+      --text-muted:   #6b6b80;
+      --border:       rgba(255,255,255,0.08);
+      --border-light: rgba(255,255,255,0.15);
+      --font-sans:    'Nunito',-apple-system,sans-serif;
+      --font-mono:    'JetBrains Mono','Fira Code',monospace;
+      --radius:       20px;
+      --radius-sm:    12px;
+      --transition:   0.35s cubic-bezier(0.4,0,0.2,1);
+    }
+    *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:70px}
+    body{font-family:var(--font-sans);background:var(--bg-primary);color:var(--text-secondary);line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+
+    body::before{
+      content:'';position:fixed;inset:0;
+      background:
+        radial-gradient(ellipse 80% 60% at 20% 10%,rgba(79,70,229,.12) 0%,transparent 50%),
+        radial-gradient(ellipse 60% 50% at 80% 20%,rgba(147,51,234,.08) 0%,transparent 50%),
+        radial-gradient(ellipse 50% 40% at 50% 80%,rgba(220,38,38,.06) 0%,transparent 50%);
+      pointer-events:none;z-index:0;
+    }
+
+    /* ── NAV ── */
+    nav{
+      position:sticky;top:0;z-index:100;
+      background:rgba(10,10,18,.85);backdrop-filter:blur(16px);
+      border-bottom:1px solid var(--border);
+      padding:.75rem 1.5rem;
+      display:flex;align-items:center;justify-content:space-between;gap:1rem;
+    }
+    .nav-back{
+      display:flex;align-items:center;gap:.5rem;
+      color:var(--text-secondary);text-decoration:none;font-size:.85rem;font-weight:600;
+      transition:color var(--transition);
+    }
+    .nav-back:hover{color:var(--text-primary)}
+    .nav-back svg{flex-shrink:0}
+    .nav-title{font-size:.85rem;font-weight:700;color:var(--text-muted)}
+
+    /* ── LAYOUT ── */
+    main{position:relative;z-index:1;max-width:1000px;margin:0 auto;padding:2.5rem 1.25rem 4rem}
+
+    /* ── SECTION HEADINGS ── */
+    .sec-label{
+      font-size:.7rem;font-weight:800;text-transform:uppercase;letter-spacing:.1em;
+      background:var(--gradient-main);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+      margin-bottom:.35rem;
+    }
+    .sec-title{font-size:1.4rem;font-weight:800;color:var(--text-primary);margin-bottom:1.25rem}
+    .sec-block{margin-bottom:3rem}
+
+    /* ── EARNED CERTS ── */
+    .certs-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1rem}
+    .cert-card{
+      background:var(--bg-card);border:1px solid var(--glass-border);border-radius:var(--radius);
+      padding:1.25rem 1.25rem 1.1rem;
+      display:flex;gap:.9rem;align-items:flex-start;
+      transition:background var(--transition),border-color var(--transition),transform var(--transition);
+    }
+    .cert-card:hover{background:var(--bg-card-hover);border-color:var(--border-light);transform:translateY(-2px)}
+    .cert-check{
+      width:36px;height:36px;border-radius:50%;flex-shrink:0;
+      background:linear-gradient(135deg,rgba(79,70,229,.25),rgba(52,211,153,.2));
+      border:1px solid rgba(52,211,153,.35);
+      display:flex;align-items:center;justify-content:center;
+      font-size:.95rem;margin-top:.1rem;
+    }
+    .cert-name{font-size:.9rem;font-weight:700;color:var(--text-primary);margin-bottom:.2rem}
+    .cert-meta{font-size:.75rem;color:var(--text-muted)}
+    .cert-note{font-size:.78rem;color:var(--text-secondary);margin-top:.3rem}
+
+    /* ── SKILLS ── */
+    .skills-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:.9rem}
+    .skill-card{
+      background:var(--bg-card);border:1px solid var(--glass-border);border-radius:var(--radius-sm);
+      padding:1rem;transition:background var(--transition);
+    }
+    .skill-card:hover{background:var(--bg-card-hover)}
+    .skill-card-title{
+      display:flex;align-items:center;gap:.5rem;
+      font-size:.82rem;font-weight:700;color:var(--text-primary);margin-bottom:.6rem;
+    }
+    .tag{
+      display:inline-block;padding:.18rem .55rem;
+      background:rgba(99,102,241,.12);color:#818cf8;
+      border:1px solid rgba(99,102,241,.2);
+      border-radius:6px;font-size:.73rem;margin:.15rem .08rem;
+    }
+
+    /* ── PORTFOLIO CALLOUT ── */
+    .portfolio-box{
+      background:rgba(99,102,241,.07);border:1px solid rgba(99,102,241,.2);
+      border-radius:var(--radius);padding:1.1rem 1.25rem;margin-top:1rem;
+      font-size:.875rem;color:var(--text-secondary);
+    }
+    .portfolio-box strong{color:var(--text-primary)}
+    .feat-list{list-style:none;margin-top:.5rem;display:flex;flex-wrap:wrap;gap:.35rem}
+    .feat-list li{
+      font-size:.75rem;padding:.2rem .6rem;
+      background:rgba(52,211,153,.08);border:1px solid rgba(52,211,153,.2);
+      color:#6ee7b7;border-radius:6px;
+    }
+    .feat-list li::before{content:"✓  ";font-weight:800}
+
+    /* ── COMPANY CARDS ── */
+    .companies{display:flex;flex-direction:column;gap:1rem}
+    .company-card{
+      background:var(--bg-card);border:1px solid var(--glass-border);
+      border-radius:var(--radius);overflow:hidden;
+      transition:border-color var(--transition);
+    }
+    .company-card:hover{border-color:var(--border-light)}
+
+    .company-header{
+      display:flex;align-items:center;gap:.9rem;
+      padding:1.1rem 1.4rem;cursor:pointer;user-select:none;
+      transition:background var(--transition);
+    }
+    .company-header:hover{background:rgba(255,255,255,.025)}
+
+    .priority-badge{
+      width:28px;height:28px;border-radius:50%;flex-shrink:0;
+      background:var(--gradient-main);
+      display:flex;align-items:center;justify-content:center;
+      font-size:.72rem;font-weight:800;color:#fff;
+    }
+    .logo-circle{
+      width:42px;height:42px;border-radius:10px;flex-shrink:0;
+      display:flex;align-items:center;justify-content:center;
+      font-weight:900;font-size:.85rem;color:#fff;
+    }
+    .company-meta{flex:1;min-width:0}
+    .company-meta h2{font-size:1rem;font-weight:700;color:var(--text-primary)}
+    .company-meta p{font-size:.78rem;color:var(--text-muted)}
+
+    .match-block{text-align:right;flex-shrink:0}
+    .match-pct{font-size:1.2rem;font-weight:800}
+    .match-label{font-size:.64rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--text-muted)}
+    .match-bar{width:72px;height:5px;background:rgba(255,255,255,.08);border-radius:3px;overflow:hidden;margin-top:5px}
+    .match-fill{height:100%;border-radius:3px}
+
+    .chevron{font-size:.85rem;color:var(--text-muted);transition:transform .2s;flex-shrink:0}
+    .open .chevron{transform:rotate(180deg)}
+
+    .company-body{border-top:1px solid var(--border);padding:1.25rem 1.4rem 1.5rem;display:none}
+    .company-body.visible{display:block}
+
+    .why-box{
+      background:rgba(255,255,255,.025);border-radius:var(--radius-sm);
+      padding:.8rem 1rem;font-size:.85rem;color:var(--text-secondary);margin-bottom:1.1rem;
+    }
+
+    /* earned certs in company */
+    .cce-block{margin-bottom:1.1rem}
+    .sub-heading{font-size:.68rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--text-muted);margin-bottom:.5rem}
+    .cce-row{display:flex;align-items:flex-start;gap:.55rem;margin-bottom:.4rem}
+    .cce-tick{color:var(--accent-green);font-weight:800;font-size:.8rem;flex-shrink:0;margin-top:.25rem}
+    .cce-name{font-size:.82rem;font-weight:700;color:var(--text-primary)}
+    .cce-date{font-size:.72rem;color:var(--text-muted);margin-left:.35rem}
+    .cce-note{font-size:.77rem;color:var(--text-secondary);margin-top:.08rem}
+
+    /* transfer skills */
+    .transfer-block{margin-bottom:1.1rem}
+    .transfer-row{display:flex;align-items:flex-start;gap:.6rem;padding:.3rem 0;border-bottom:1px solid var(--border);font-size:.82rem}
+    .transfer-row:last-child{border-bottom:none}
+    .transfer-name{flex:1;color:var(--text-primary)}
+    .transfer-note{color:var(--text-muted);font-size:.76rem;margin-top:.08rem}
+    .rel{flex-shrink:0;font-size:.65rem;font-weight:800;padding:.12rem .4rem;border-radius:5px;text-transform:uppercase;letter-spacing:.04em;margin-top:.12rem}
+    .rel-high  {background:rgba(52,211,153,.15);color:#6ee7b7;border:1px solid rgba(52,211,153,.25)}
+    .rel-medium{background:rgba(251,191,36,.12);color:#fcd34d;border:1px solid rgba(251,191,36,.2)}
+    .rel-low   {background:rgba(239,68,68,.1);color:#fca5a5;border:1px solid rgba(239,68,68,.2)}
+
+    .detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:.9rem;margin-bottom:1.1rem}
+    @media(max-width:580px){.detail-grid{grid-template-columns:1fr}}
+    .detail-box{background:rgba(255,255,255,.025);border-radius:var(--radius-sm);padding:.8rem .95rem}
+    .detail-box ul{list-style:none}
+    .detail-box ul li{font-size:.8rem;padding:.2rem 0;color:var(--text-secondary)}
+    .detail-box ul li::before{content:"→  ";font-weight:700;color:var(--accent-blue)}
+    .gap-li::before {content:"◯  " !important;color:#f87171 !important}
+    .cert-li::before{content:"✦  " !important;color:var(--accent-purple) !important}
+
+    .talking-block{margin-bottom:1.1rem}
+    .talking-pt{
+      background:rgba(52,211,153,.05);border-left:3px solid rgba(52,211,153,.4);
+      border-radius:0 var(--radius-sm) var(--radius-sm) 0;
+      padding:.6rem .85rem;font-size:.82rem;color:var(--text-secondary);
+      margin-bottom:.5rem;font-style:italic;
+    }
+
+    .roles-row{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.4rem}
+    .role-pill{
+      padding:.25rem .7rem;border-radius:50px;
+      font-size:.73rem;font-weight:700;color:#fff;
+    }
+
+    .next-steps{
+      background:rgba(251,191,36,.06);border:1px solid rgba(251,191,36,.15);
+      border-radius:var(--radius-sm);padding:.85rem 1rem;
+      font-size:.82rem;color:var(--text-secondary);
+    }
+    .next-steps strong{display:block;margin-bottom:.25rem;font-size:.68rem;text-transform:uppercase;letter-spacing:.07em;color:var(--accent-amber)}
+
+    footer{
+      position:relative;z-index:1;text-align:center;
+      padding:2rem 1rem;color:var(--text-muted);font-size:.8rem;
+      border-top:1px solid var(--border);margin-top:1rem;
+    }
+    footer a{color:var(--accent-blue);text-decoration:none}
+    footer a:hover{text-decoration:underline}
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="../" class="nav-back">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+    shriramraj.github.io
+  </a>
+  <span class="nav-title">Cybersecurity Career</span>
+</nav>
+
+<main>
+
+  <!-- EARNED CERTS -->
+  <div class="sec-block">
+    <div class="sec-label">2026 Credentials</div>
+    <h2 class="sec-title">Certifications Earned</h2>
+    <div class="certs-grid" id="certsEarned"></div>
+  </div>
+
+  <!-- SKILLS -->
+  <div class="sec-block">
+    <div class="sec-label">Okta What's Next Program</div>
+    <h2 class="sec-title">IAM Skills</h2>
+    <div class="skills-grid" id="skillsGrid"></div>
+    <div class="portfolio-box">
+      <strong>Portfolio: HumanGate Rewards (alien-okta-app)</strong> — FastAPI backend integrating the Okta REST API for human verification, group-based eligibility checking, and JWT claim issuance. API-level implementation with production-grade security controls.
+      <ul class="feat-list">
+        <li>Nonce replay protection</li>
+        <li>5-min session TTL</li>
+        <li>Rate limiting — 60 req/min/IP</li>
+        <li>One-use HS256 JWT tokens</li>
+        <li>Demo mode — no real credentials required</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- COMPANIES -->
+  <div class="sec-block">
+    <div class="sec-label">Application Strategy</div>
+    <h2 class="sec-title">Target Companies — Priority Order</h2>
+    <div class="companies" id="companiesContainer"></div>
+  </div>
+
+</main>
+
+<footer>
+  <a href="../">&larr; Shriram Rajasekar</a> &nbsp;&middot;&nbsp; Okta What's Next Program &nbsp;&middot;&nbsp; 2026
+</footer>
+
+<script>
+const EARNED_CERTS = [
+  { name:"Okta Certified Professional",        issuer:"Okta",     month:"May 2026",      note:"Platform credential — SSO, MFA, lifecycle management, and Okta administration" },
+  { name:"CC — Certified in Cybersecurity",    issuer:"ISC2",     month:"July 2026",     note:"Security fundamentals — access controls, network security, incident response" },
+  { name:"CompTIA CySA+",                      issuer:"CompTIA",  month:"November 2026", note:"Security analytics — threat detection, vulnerability management, incident response" }
+];
+
+const SKILLS = [
+  { name:"Identity & Access Management", icon:"🔑", items:["User lifecycle (Joiner/Mover/Leaver)","Provisioning & deprovisioning via SCIM","Okta Universal Directory","Group-based access control & RBAC","HR-driven identity sources"] },
+  { name:"Authentication Protocols",     icon:"🔐", items:["OAuth 2.0 (Auth Code, Client Credentials, PKCE)","OpenID Connect (OIDC)","SAML 2.0","JSON Web Tokens (JWT)","SSWS token auth (Okta API)"] },
+  { name:"Security Controls",            icon:"🛡️", items:["MFA — TOTP, push, WebAuthn","Adaptive Authentication & risk-based policies","Device trust & endpoint posture","Nonce replay protection","Session TTL enforcement","Rate limiting"] },
+  { name:"Zero Trust Architecture",      icon:"🧱", items:["Never trust, always verify","Continuous verification","Least-privilege access","Identity as the control plane","Contextual access — device, location, behavior"] },
+  { name:"Developer & API Skills",       icon:"⚙️", items:["Okta REST API (users, groups, apps)","FastAPI + Okta integration","Python, HTTPX, PyJWT","Docker, GCP Cloud Run","API security best practices"] },
+  { name:"Automation & Compliance",      icon:"⚡", items:["Okta Workflows (no-code automation)","Event hooks & inline hooks","Audit log analysis","SOC 2 / HIPAA IAM context","Access reviews & governance"] }
+];
+
+const COMPANIES = [
+  {
+    priority:1, name:"Splunk", domain:"SIEM / Security Analytics / SOAR", color:"#d94e36", match:74,
+    why:"Splunk ES and UBA are fed by identity telemetry — exactly what Okta produces. CySA+ directly validates the analyst skills Splunk roles require, and the IAM + analytics bridge is rare among Splunk candidates.",
+    roles:["Security Engineer","Solutions Engineer","Sales Engineer","Technical Account Manager","Detection Engineer"],
+    earned:[
+      { name:"CompTIA CySA+", month:"Nov 2026", note:"Directly validates threat detection and analyst skills; aligns with Detection/Security Engineer roles" },
+      { name:"ISC2 CC",        month:"July 2026", note:"Security concepts, access controls, and incident response — fills foundational SIEM vocabulary" }
+    ],
+    transfers:[
+      { skill:"Authentication event logs (SSO, MFA, failed logins)", rel:"high",   note:"First-class SIEM data sources in Splunk Enterprise Security" },
+      { skill:"User lifecycle events (provisioning, group changes)",  rel:"high",   note:"Critical for UBA and insider threat detection" },
+      { skill:"Zero Trust architecture",                              rel:"high",   note:"Splunk security posture guidance anchors on identity events" },
+      { skill:"CySA+ — threat detection mindset",                    rel:"high",   note:"Validates the detection-engineering thinking Splunk roles require" },
+      { skill:"Adaptive Auth / risk-based policies",                  rel:"medium", note:"Maps to Splunk risk-based alerting and UEBA risk scoring" },
+      { skill:"Python / FastAPI / API integration",                   rel:"medium", note:"Splunk SOAR runs Python; Add-on Builder uses similar patterns" }
+    ],
+    gaps:["SPL (Splunk Processing Language)","Log normalization — CIM (Common Information Model)","Splunk SOAR (Phantom) playbook development","Threat hunting fundamentals"],
+    certs_next:["Splunk Core Certified User — entry cert, proves SPL proficiency","Splunk Core Certified Power User — advanced search & dashboards","Splunk SOAR Certified Automation Developer — bridges Python/API skills"],
+    talking:[
+      "I built HumanGate Rewards using the Okta REST API, generating authentication events (verify-human, eligibility checks, JWT claims) — exactly the kind of identity telemetry that feeds Splunk ES. I understand that data at the API level.",
+      "My CySA+ validates I think like a security analyst, not just an IAM admin — threat detection, incident response, and vulnerability management, not just identity configuration.",
+      "Three certs in one year (Okta, CC, CySA+) while building a real integration project shows the learning pace and security-first mindset Splunk teams want."
+    ],
+    gap_plan:"Take the free Splunk Fundamentals 1 course (4 hrs) to learn SPL. Build a lab: forward Okta System Log to a Splunk free trial and write queries for failed logins, suspicious MFA patterns, and after-hours provisioning. CySA+ already gave you the detection-engineering foundation.",
+    ideal_role:"Solutions Engineer or Detection Engineer — CySA+ plus IAM depth covers both technical credibility and customer-facing identity security conversations."
+  },
+  {
+    priority:2, name:"CrowdStrike", domain:"EDR / Identity Threat Protection / Threat Intel", color:"#cc0000", match:85,
+    why:"CrowdStrike Falcon Identity Threat Protection is one of the fastest-growing product lines and directly integrates with Okta. CySA+ validates threat detection, the CC covers security fundamentals, and your IAM depth covers what most CrowdStrike candidates completely lack.",
+    roles:["Identity Threat Protection Specialist","Solutions Engineer (Identity)","Cloud Security Engineer","Technical Account Manager","Threat Intelligence Analyst"],
+    earned:[
+      { name:"CompTIA CySA+", month:"Nov 2026", note:"Threat detection, behavioral analysis, and IR — the core skill set for Identity Threat Protection roles" },
+      { name:"ISC2 CC",        month:"July 2026", note:"Security fundamentals, access controls, network security — complements the endpoint/identity knowledge" }
+    ],
+    transfers:[
+      { skill:"MFA & Adaptive Authentication",       rel:"high",   note:"CrowdStrike ITP uses MFA challenges as a primary response action" },
+      { skill:"Active Directory / LDAP integration", rel:"high",   note:"CrowdStrike Identity Protection monitors AD — directory knowledge applies directly" },
+      { skill:"Zero Trust Architecture",             rel:"high",   note:"Maps 1:1 to CrowdStrike Zero Trust Assessment (ZTA) scoring" },
+      { skill:"CySA+ — threat detection & IR",      rel:"high",   note:"Validates the analyst skills CrowdStrike identity roles require" },
+      { skill:"Risk-based access policies",          rel:"high",   note:"CrowdStrike behavioral risk scoring maps directly to Okta Adaptive Auth experience" },
+      { skill:"User lifecycle management",           rel:"high",   note:"Understanding normal behavior patterns is baseline for detecting lateral movement" }
+    ],
+    gaps:["EDR concepts — agents, telemetry, and behavioral detections","AD attack techniques (Kerberoasting, Pass-the-Hash, DCSync)","CrowdStrike Falcon platform — Discover, Spotlight, Identity modules","Memory forensics and lateral movement detection"],
+    certs_next:["CrowdStrike Certified Falcon Administrator (CCFA) — core platform cert","MITRE ATT&CK Defender (MAD) Identity — free, perfect alignment with background"],
+    talking:[
+      "My CySA+ validates threat detection knowledge, and my Okta background means I know exactly what 'normal' identity behavior looks like — making anomalies like Pass-the-Hash or credential stuffing much easier to spot.",
+      "CrowdStrike ITP and Okta are complementary: Okta secures the identity, CrowdStrike detects when it's compromised. I can speak fluently to both sides of that boundary.",
+      "Three certs in one year (Okta cert, CC, CySA+) — not checking boxes, building a real security foundation with identity as the through-line."
+    ],
+    gap_plan:"Study MITRE ATT&CK Identity techniques (T1078, T1110, T1550). Build an AD home lab with Okta AD Agent to see how attacks show up in Okta System Log. CySA+ has already given you the detection-engineering foundation — now apply it to identity-specific scenarios.",
+    ideal_role:"Identity Threat Protection Specialist — Okta cert + CC + CySA+ is the exact three-layer profile this role needs: platform knowledge, security fundamentals, and analyst skills."
+  },
+  {
+    priority:3, name:"Palo Alto Networks", domain:"NGFW / SASE / XSOAR / Prisma", color:"#5a9e3a", match:72,
+    why:"PAN's Prisma Access (SASE/ZTNA) and XSOAR (SOAR) platforms both have deep IAM integration points. Zero Trust and automation experience transfers well, and CySA+ fills security fundamentals. The platform is more network-heavy — that's the main gap to close.",
+    roles:["Systems Engineer (SASE / Prisma Access)","XSOAR Integration Developer","Identity Architect","Solutions Consultant","Cloud Security Engineer"],
+    earned:[
+      { name:"CompTIA CySA+", month:"Nov 2026", note:"Vulnerability management and IR — directly applicable to XSOAR playbook design and Cortex XSIAM" },
+      { name:"ISC2 CC",        month:"July 2026", note:"Network security and access control fundamentals — bridges toward PAN's firewall-centric platform" }
+    ],
+    transfers:[
+      { skill:"Zero Trust Architecture",             rel:"high",   note:"Prisma Access ZTNA is PAN's flagship — your Zero Trust IAM knowledge is a direct match" },
+      { skill:"SSO / SAML / OIDC integration",       rel:"high",   note:"Prisma Access integrates with Okta as IdP; you understand the identity side deeply" },
+      { skill:"Okta Workflows / automation mindset", rel:"high",   note:"XSOAR playbooks are the SOAR equivalent of Okta Workflows — same trigger/action paradigm" },
+      { skill:"CySA+ — incident response",           rel:"medium", note:"Informs XSOAR playbook design for incident response automation" },
+      { skill:"OAuth 2.0 / API / Python",            rel:"medium", note:"Cortex XSOAR integrations use OAuth and Python — HumanGate experience applies" }
+    ],
+    gaps:["Network security fundamentals — firewalls, VPNs, NAT, TCP/IP routing","NGFW concepts — App-ID, User-ID, SSL inspection","SASE / SD-WAN architecture","XSOAR playbook development","Cloud security posture management (Prisma Cloud)"],
+    certs_next:["PCCSA (PAN Cybersecurity Analyst) — entry-level, covers firewall fundamentals","PCSAE (PAN SASE Security Engineer) — directly covers Prisma Access / ZTNA","PCNSE — advanced; pursue after PCCSA"],
+    talking:[
+      "I understand the identity layer of Zero Trust deeply — when Prisma Access deploys with Okta as the IdP, I've worked on the Okta side of that integration.",
+      "My Okta Workflows experience translates directly to XSOAR playbook thinking: trigger on an event, apply conditional logic, take automated action. The paradigm is identical.",
+      "CySA+ gives me the incident response and threat detection foundation to design meaningful XSOAR playbooks — not just automating for automation's sake."
+    ],
+    gap_plan:"Start with the free PAN EDU-110 (Firewall Essentials) to build network security vocabulary. The CC already gave you security fundamentals — apply them to PAN's firewall/NGFW model. Practice the Okta + Prisma Access joint deployment story, which is your strongest differentiated angle.",
+    ideal_role:"Systems Engineer for SASE/Prisma Access — your identity expertise fills a genuine gap on PAN SE teams where most candidates have network depth but weak IAM knowledge."
+  },
+  {
+    priority:4, name:"Okta", domain:"Identity & Access Management Platform", color:"#007d74", match:97,
+    why:"Highest skills match — every skill transfers directly. With the Okta Certified Professional already earned, you walk in with platform credibility from day one. Listed 4th to encourage broader security exposure first, but an Okta role is a strong option and excellent launchpad at any point.",
+    roles:["Solutions Engineer","Technical Account Manager (TAM)","Identity Architect","Developer Advocate","Professional Services Consultant"],
+    earned:[
+      { name:"Okta Certified Professional", month:"May 2026",  note:"Core platform credential — most Okta roles expect this; you walk in with it already done" },
+      { name:"CompTIA CySA+",               month:"Nov 2026",  note:"Differentiates as security-first IAM — not just an admin, but a security engineer who chose identity" },
+      { name:"ISC2 CC",                      month:"July 2026", note:"Shows deliberate commitment to cybersecurity beyond just the Okta platform" }
+    ],
+    transfers:[
+      { skill:"Okta Certified Professional (May 2026)",          rel:"high", note:"Platform credential — directly validates product knowledge every Okta role requires" },
+      { skill:"Full Okta platform (SSO, MFA, Lifecycle, Workflows)", rel:"high", note:"100% direct — you're applying to work on the platform you've been building with" },
+      { skill:"OAuth 2.0, OIDC, SAML, SCIM",                    rel:"high", note:"These protocols are the core of every customer conversation" },
+      { skill:"HumanGate Rewards — FastAPI + Okta REST API",    rel:"high", note:"Tangible proof of hands-on API experience; rare among non-developer candidates" },
+      { skill:"CySA+ — security analyst skills",                 rel:"high", note:"Differentiates as security-minded, not just an IAM admin" },
+      { skill:"Zero Trust architecture",                         rel:"high", note:"Okta's core sales narrative — you can speak this fluently and credibly" }
+    ],
+    gaps:["Enterprise deployment patterns — large-scale orgs, multi-tenant architectures","Customer-facing communication — translating complexity for executive audiences","Competitive differentiation — Okta vs. Entra ID, Ping Identity, ForgeRock","Okta CIAM — consumer use cases vs. workforce"],
+    certs_next:["Okta Certified Administrator — next step; expected for TAM and SE roles","Okta Certified Developer — validates API/integration skills; differentiator for SE and Developer Advocate"],
+    talking:[
+      "Okta cert in May, CC in July, CySA+ in November — three certifications in one year while building a real Okta integration project. I'm not transitioning slowly.",
+      "I built HumanGate Rewards using the Okta REST API for group eligibility checking, JWT claim minting, and human verification. API-level, not just admin console.",
+      "I understand the Okta customer journey from the outside — I've been that person deploying and integrating the platform. That customer empathy is directly useful in TAM and SE roles."
+    ],
+    gap_plan:"Complete Okta Certified Administrator and Developer (available through What's Next). Build a CIAM demo org and an advanced Workflows automation use case. Research Entra ID competitive positioning.",
+    ideal_role:"Solutions Engineer or Developer Advocate — Okta cert + CySA+ + real API project is an unusually strong and differentiated narrative."
+  }
+];
+
+/* render earned certs */
+document.getElementById('certsEarned').innerHTML = EARNED_CERTS.map(c => `
+  <div class="cert-card">
+    <div class="cert-check">✓</div>
+    <div>
+      <div class="cert-name">${c.name}</div>
+      <div class="cert-meta">${c.issuer} &nbsp;·&nbsp; ${c.month}</div>
+      <div class="cert-note">${c.note}</div>
+    </div>
+  </div>`).join('');
+
+/* render skills */
+document.getElementById('skillsGrid').innerHTML = SKILLS.map(d => `
+  <div class="skill-card">
+    <div class="skill-card-title"><span>${d.icon}</span>${d.name}</div>
+    <div>${d.items.map(s=>`<span class="tag">${s}</span>`).join('')}</div>
+  </div>`).join('');
+
+/* render companies */
+const container = document.getElementById('companiesContainer');
+COMPANIES.forEach(co => {
+  const el = document.createElement('div');
+  el.className = 'company-card';
+  el.innerHTML = `
+    <div class="company-header" onclick="toggle(this)">
+      <div class="priority-badge">${co.priority}</div>
+      <div class="logo-circle" style="background:${co.color}">${co.name.substring(0,2).toUpperCase()}</div>
+      <div class="company-meta">
+        <h2>${co.name}</h2>
+        <p>${co.domain}</p>
+      </div>
+      <div class="match-block">
+        <div class="match-pct" style="color:${co.color}">${co.match}%</div>
+        <div class="match-label">Skill Match</div>
+        <div class="match-bar"><div class="match-fill" style="width:${co.match}%;background:${co.color}"></div></div>
+      </div>
+      <div class="chevron">▼</div>
+    </div>
+    <div class="company-body">
+      <div class="why-box">${co.why}</div>
+
+      <div class="cce-block">
+        <div class="sub-heading">Your Earned Certs — Relevance Here</div>
+        ${co.earned.map(e=>`
+          <div class="cce-row">
+            <span class="cce-tick">✓</span>
+            <div>
+              <span class="cce-name">${e.name}</span><span class="cce-date">${e.month}</span>
+              <div class="cce-note">${e.note}</div>
+            </div>
+          </div>`).join('')}
+      </div>
+
+      <div class="transfer-block">
+        <div class="sub-heading">Transferable Skills</div>
+        ${co.transfers.map(t=>`
+          <div class="transfer-row">
+            <div class="transfer-name">
+              <div>${t.skill}</div>
+              <div class="transfer-note">${t.note}</div>
+            </div>
+            <span class="rel rel-${t.rel}">${t.rel}</span>
+          </div>`).join('')}
+      </div>
+
+      <div class="detail-grid">
+        <div class="detail-box">
+          <div class="sub-heading">Remaining Gaps</div>
+          <ul>${co.gaps.map(g=>`<li class="gap-li">${g}</li>`).join('')}</ul>
+        </div>
+        <div class="detail-box">
+          <div class="sub-heading">Next Certs to Pursue</div>
+          <ul>${co.certs_next.map(c=>`<li class="cert-li">${c}</li>`).join('')}</ul>
+        </div>
+      </div>
+
+      <div class="talking-block">
+        <div class="sub-heading">Interview Talking Points</div>
+        ${co.talking.map(t=>`<div class="talking-pt">"${t}"</div>`).join('')}
+      </div>
+
+      <div class="detail-box" style="margin-bottom:.9rem">
+        <div class="sub-heading">Target Roles</div>
+        <div class="roles-row">${co.roles.map(r=>`<span class="role-pill" style="background:${co.color}">${r}</span>`).join('')}</div>
+      </div>
+
+      <div class="next-steps">
+        <strong>Gap Plan &amp; Ideal First Role</strong>
+        ${co.gap_plan}<br><br>
+        <span style="font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:var(--accent-amber);font-weight:800">Ideal first role:</span>
+        <span style="color:var(--text-secondary)"> ${co.ideal_role}</span>
+      </div>
+    </div>`;
+  container.appendChild(el);
+});
+
+function toggle(h){
+  const b=h.nextElementSibling;
+  const open=b.classList.toggle('visible');
+  h.classList.toggle('open',open);
+}
+</script>
+</body>
+</html>

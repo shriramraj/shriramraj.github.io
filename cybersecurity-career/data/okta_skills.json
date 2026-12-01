@@ -1,0 +1,112 @@
+{
+  "program": "Okta What's Next",
+  "description": "Career transition program focused on Identity and Access Management (IAM), Zero Trust, and cybersecurity. Participants gain hands-on experience with the Okta platform, industry protocols, and real integrations.",
+  "earned_certifications": [
+    {
+      "name": "Okta Certified Professional",
+      "issuer": "Okta",
+      "month": "May 2026",
+      "relevance": "Core IAM platform credential — validates SSO, MFA, lifecycle management, and Okta administration"
+    },
+    {
+      "name": "CC (Certified in Cybersecurity)",
+      "issuer": "ISC2",
+      "month": "July 2026",
+      "relevance": "Foundational security credential — covers security concepts, network security, access controls, and incident response"
+    },
+    {
+      "name": "CompTIA CySA+",
+      "issuer": "CompTIA",
+      "month": "November 2026",
+      "relevance": "Intermediate security analyst cert — threat detection, vulnerability management, incident response, and security operations"
+    }
+  ],
+  "domains": [
+    {
+      "id": "iam",
+      "name": "Identity & Access Management",
+      "icon": "🔑",
+      "skills": [
+        "User lifecycle management (Joiner / Mover / Leaver)",
+        "Provisioning & deprovisioning via SCIM",
+        "Okta Universal Directory",
+        "Group-based access control & RBAC",
+        "HR-driven identity sources"
+      ]
+    },
+    {
+      "id": "protocols",
+      "name": "Authentication Protocols",
+      "icon": "🔐",
+      "skills": [
+        "OAuth 2.0 (Authorization Code, Client Credentials, PKCE flows)",
+        "OpenID Connect (OIDC) — ID tokens, userinfo",
+        "SAML 2.0 (SP-initiated & IdP-initiated)",
+        "JSON Web Tokens (JWT) — generation, verification, expiry",
+        "SSWS token auth (Okta API)"
+      ]
+    },
+    {
+      "id": "security_controls",
+      "name": "Security Controls",
+      "icon": "🛡️",
+      "skills": [
+        "Multi-Factor Authentication (MFA) — TOTP, push, WebAuthn",
+        "Adaptive Authentication & risk-based policies",
+        "Device trust & endpoint posture",
+        "Nonce replay protection (implemented in alien-okta-app)",
+        "Session management & TTL enforcement",
+        "Rate limiting (DoS mitigation)"
+      ]
+    },
+    {
+      "id": "zero_trust",
+      "name": "Zero Trust Architecture",
+      "icon": "🧱",
+      "skills": [
+        "Zero Trust principles — never trust, always verify",
+        "Continuous verification vs. perimeter-based security",
+        "Least-privilege access enforcement",
+        "Identity as the control plane / new perimeter",
+        "Contextual access — device, location, behavior signals"
+      ]
+    },
+    {
+      "id": "developer",
+      "name": "Developer & API Skills",
+      "icon": "⚙️",
+      "skills": [
+        "Okta REST API (users, groups, apps endpoints)",
+        "FastAPI + Okta integration (alien-okta-app project)",
+        "Async HTTP client usage (HTTPX), Python",
+        "JWT minting and signature verification (PyJWT)",
+        "Docker, GCP Cloud Run deployment",
+        "API security best practices (rate limiting, replay protection, input validation)"
+      ]
+    },
+    {
+      "id": "automation",
+      "name": "Automation & Compliance",
+      "icon": "⚡",
+      "skills": [
+        "Okta Workflows (no-code automation)",
+        "Event hooks & inline hooks",
+        "Audit log analysis & retention",
+        "SOC 2 / HIPAA IAM compliance context",
+        "Access reviews & governance"
+      ]
+    }
+  ],
+  "portfolio_project": {
+    "name": "alien-okta-app",
+    "description": "FastAPI backend MVP integrating Okta for human verification, group-based eligibility checking, and JWT claim issuance. Demonstrates hands-on Okta API usage, security best practices, and production-ready patterns.",
+    "technologies": ["FastAPI", "Python", "Okta REST API", "JWT (HS256)", "HTTPX", "Docker", "GCP Cloud Run"],
+    "security_features": [
+      "Nonce replay attack protection",
+      "5-minute session TTL enforcement",
+      "Rate limiting (60 req/min per IP)",
+      "One-use JWT claim tokens (HS256)",
+      "Demo mode for safe testing without real credentials"
+    ]
+  }
+}

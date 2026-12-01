@@ -1,0 +1,201 @@
+{
+  "note": "Companies listed in application priority order. Earned certs (Okta Certified Professional May 2026, ISC2 CC July 2026, CompTIA CySA+ Nov 2026) are noted where relevant. Remaining cert recommendations reflect only what has not yet been earned.",
+  "earned_certifications": [
+    { "name": "Okta Certified Professional", "issuer": "Okta", "month": "May 2026" },
+    { "name": "CC (Certified in Cybersecurity)", "issuer": "ISC2", "month": "July 2026" },
+    { "name": "CompTIA CySA+", "issuer": "CompTIA", "month": "November 2026" }
+  ],
+  "companies": [
+    {
+      "priority": 1,
+      "slug": "splunk",
+      "name": "Splunk",
+      "domain": "SIEM / Security Analytics / SOAR",
+      "tagline": "Turn machine data into answers.",
+      "brand_color": "#d94e36",
+      "match_score": 74,
+      "why_priority": "Splunk's security platform (Enterprise Security, SOAR, UBA) is fed by identity telemetry — exactly what Okta produces. The CySA+ cert directly validates the security analyst skills Splunk roles demand, and the CC fills foundational security vocabulary. The ability to bridge IAM and security analytics is a rare combination most Splunk candidates lack.",
+      "target_roles": [
+        "Security Engineer",
+        "Solutions Engineer (Security)",
+        "Technical Account Manager",
+        "Sales Engineer",
+        "Detection Engineer"
+      ],
+      "okta_skills_that_transfer": [
+        { "skill": "Authentication event logs (SSO, MFA, failed logins)", "relevance": "high", "note": "First-class SIEM data sources in Splunk Enterprise Security" },
+        { "skill": "User lifecycle events (provisioning, group changes)", "relevance": "high", "note": "Critical for UBA and insider threat detection" },
+        { "skill": "Zero Trust architecture", "relevance": "high", "note": "Splunk's security posture guidance anchors on identity events" },
+        { "skill": "CySA+ — threat detection & vulnerability management", "relevance": "high", "note": "Directly validates the detection-engineering mindset Splunk roles require" },
+        { "skill": "Adaptive Auth / risk-based policies", "relevance": "medium", "note": "Maps to Splunk's risk-based alerting and UEBA risk scoring" },
+        { "skill": "FastAPI / Python / API integration", "relevance": "medium", "note": "Splunk SOAR runs Python; Add-on Builder uses similar patterns" }
+      ],
+      "earned_certs_relevant": [
+        { "name": "CompTIA CySA+", "month": "Nov 2026", "relevance": "Directly validates threat detection and security analyst skills; aligns with Detection Engineer and Security Engineer roles" },
+        { "name": "ISC2 CC", "month": "July 2026", "relevance": "Covers security concepts, access controls, and incident response — fills foundational vocabulary for SIEM work" }
+      ],
+      "certs_to_pursue": [
+        { "name": "Splunk Core Certified User", "priority": "high", "reason": "Entry cert proving SPL proficiency — required for almost any Splunk role" },
+        { "name": "Splunk Core Certified Power User", "priority": "medium", "reason": "Advanced search and dashboard skills" },
+        { "name": "Splunk SOAR Certified Automation Developer", "priority": "medium", "reason": "Bridges your Python/API skills into Splunk's SOAR platform" }
+      ],
+      "skill_gaps": [
+        "SPL (Splunk Processing Language) — essential for querying and dashboards",
+        "Log normalization (CIM — Common Information Model)",
+        "Splunk SOAR (Phantom) playbook development",
+        "Threat hunting fundamentals"
+      ],
+      "interview_talking_points": [
+        "I built alien-okta-app which generates authentication events (verify-human, eligibility checks, JWT claims) — exactly the kind of identity telemetry that feeds Splunk Enterprise Security. I understand that data at the API level.",
+        "My CySA+ validates that I think like a security analyst, not just an IAM admin — I understand threat detection, incident response, and vulnerability management, not just identity configuration.",
+        "Okta's audit logs contain the exact user behavior signals Splunk UBA needs: login patterns, failed MFA, group changes, privilege escalations. I know what that data looks like and what it means.",
+        "My nonce replay protection and rate limiting logic directly parallels detection engineering: look for patterns, alert on anomalies, block repeated abuse."
+      ],
+      "gap_plan": "Take the free Splunk Fundamentals 1 course (4 hrs) to learn SPL. Build a lab: forward Okta System Log to a Splunk free trial and write SPL queries for failed logins, suspicious MFA patterns, and after-hours provisioning. CySA+ already gives you the detection-engineering foundation.",
+      "ideal_first_role": "Solutions Engineer or Detection Engineer — your CySA+ plus IAM depth covers both the technical credibility and the customer-facing conversation about identity-driven security."
+    },
+    {
+      "priority": 2,
+      "slug": "crowdstrike",
+      "name": "CrowdStrike",
+      "domain": "EDR / Identity Threat Protection / Threat Intel",
+      "tagline": "Stop breaches.",
+      "brand_color": "#cc0000",
+      "match_score": 85,
+      "why_priority": "CrowdStrike Falcon Identity Threat Protection is one of the fastest-growing product lines and directly competes with and integrates with Okta. Your CySA+ validates threat detection knowledge, the CC covers security fundamentals, and your IAM depth covers exactly the identity side most CrowdStrike candidates lack.",
+      "target_roles": [
+        "Identity Threat Protection Specialist",
+        "Solutions Engineer (Identity)",
+        "Cloud Security Engineer",
+        "Technical Account Manager",
+        "Threat Intelligence Analyst"
+      ],
+      "okta_skills_that_transfer": [
+        { "skill": "MFA & Adaptive Authentication", "relevance": "high", "note": "CrowdStrike ITP uses MFA challenges as a primary response action" },
+        { "skill": "Active Directory / LDAP integration", "relevance": "high", "note": "CrowdStrike Identity Protection monitors AD — your directory knowledge applies directly" },
+        { "skill": "Zero Trust Architecture", "relevance": "high", "note": "Maps 1:1 to CrowdStrike Zero Trust Assessment (ZTA) scoring framework" },
+        { "skill": "CySA+ — threat detection & incident response", "relevance": "high", "note": "Validates the threat-analyst skills CrowdStrike identity roles require" },
+        { "skill": "Risk-based access policies", "relevance": "high", "note": "CrowdStrike behavioral risk scoring maps directly to Okta Adaptive Auth experience" },
+        { "skill": "User lifecycle management", "relevance": "high", "note": "Understanding normal behavior patterns is baseline for detecting anomalies" }
+      ],
+      "earned_certs_relevant": [
+        { "name": "CompTIA CySA+", "month": "Nov 2026", "relevance": "Validates threat detection, behavioral analysis, and incident response — the core skill set for Identity Threat Protection roles" },
+        { "name": "ISC2 CC", "month": "July 2026", "relevance": "Covers security fundamentals, access controls, and network security that complement the endpoint/identity knowledge" }
+      ],
+      "certs_to_pursue": [
+        { "name": "CrowdStrike Certified Falcon Administrator (CCFA)", "priority": "high", "reason": "Core platform cert; demonstrates hands-on Falcon Console expertise" },
+        { "name": "MITRE ATT&CK Defender (MAD) — Identity", "priority": "medium", "reason": "Free cert focused on identity-based ATT&CK techniques — perfect alignment with background" }
+      ],
+      "skill_gaps": [
+        "EDR concepts — how agents, telemetry, and behavioral detections work",
+        "AD attack techniques (Kerberoasting, Pass-the-Hash, DCSync, Golden Ticket)",
+        "CrowdStrike Falcon platform — Discover, Spotlight, Identity modules",
+        "Memory forensics and lateral movement detection"
+      ],
+      "interview_talking_points": [
+        "My CySA+ validates threat detection knowledge, and my Okta background means I understand exactly what 'normal' identity behavior looks like — making me better at spotting anomalies like Pass-the-Hash or credential stuffing.",
+        "CrowdStrike Identity Threat Protection and Okta are complementary: Okta secures the identity, CrowdStrike detects when it's compromised. I can speak fluently to both sides of that boundary.",
+        "The risk-based access policies I implemented in Okta — contextual signals like device trust, location, and behavior — are the same signals CrowdStrike uses for its ZTA score.",
+        "Three certs in one year (Okta, CC, CySA+) shows I'm committed to building a real security foundation, not just checking boxes."
+      ],
+      "gap_plan": "Study MITRE ATT&CK Identity techniques (T1078, T1110, T1550). Build an AD home lab with Okta AD Agent to see how attacks show up in Okta System Log. CySA+ has already given you the detection-engineering foundation — now apply it to identity-specific scenarios.",
+      "ideal_first_role": "Identity Threat Protection Specialist — your unique combination of IAM depth (Okta cert), security fundamentals (CC), and threat detection skills (CySA+) is exactly the profile this role needs."
+    },
+    {
+      "priority": 3,
+      "slug": "palo-alto-networks",
+      "name": "Palo Alto Networks",
+      "domain": "NGFW / SASE / XSOAR / Prisma",
+      "tagline": "The cybersecurity partner of choice.",
+      "brand_color": "#5a9e3a",
+      "match_score": 72,
+      "why_priority": "PAN's Prisma Access (SASE/ZTNA) and XSOAR (SOAR) platforms both have deep IAM integration points. Your Zero Trust and automation experience transfers well, and CySA+ fills security fundamentals. The platform is more network-heavy than your background — that is the main gap to close.",
+      "target_roles": [
+        "Systems Engineer (SASE / Prisma Access)",
+        "XSOAR Integration Developer",
+        "Identity Architect",
+        "Solutions Consultant",
+        "Cloud Security Engineer"
+      ],
+      "okta_skills_that_transfer": [
+        { "skill": "Zero Trust Architecture", "relevance": "high", "note": "Prisma Access ZTNA is PAN's flagship — your Zero Trust IAM knowledge is a direct match" },
+        { "skill": "SSO / SAML / OIDC integration", "relevance": "high", "note": "Prisma Access integrates with Okta as IdP; you understand the identity side deeply" },
+        { "skill": "Okta Workflows / automation mindset", "relevance": "high", "note": "XSOAR playbooks are the SOAR equivalent of Okta Workflows — same paradigm" },
+        { "skill": "CySA+ — incident response & vulnerability management", "relevance": "medium", "note": "Supports XSOAR playbook design for incident response automation" },
+        { "skill": "OAuth 2.0 / API integration / Python", "relevance": "medium", "note": "Cortex XSOAR integrations use OAuth and Python — alien-okta-app experience applies" }
+      ],
+      "earned_certs_relevant": [
+        { "name": "CompTIA CySA+", "month": "Nov 2026", "relevance": "Covers vulnerability management and incident response — directly applicable to XSOAR playbook design and Cortex XSIAM" },
+        { "name": "ISC2 CC", "month": "July 2026", "relevance": "Network security and access control fundamentals help bridge the gap to PAN's firewall-centric platform" }
+      ],
+      "certs_to_pursue": [
+        { "name": "PCCSA (PAN Cybersecurity Analyst)", "priority": "high", "reason": "Entry-level PAN cert covering firewall and security fundamentals" },
+        { "name": "PCSAE (PAN SASE Security Engineer)", "priority": "high", "reason": "Directly covers Prisma Access / ZTNA — most aligned product area for your background" },
+        { "name": "PCNSE (PAN Network Security Engineer)", "priority": "low", "reason": "Advanced cert — pursue after PCCSA once you have more platform depth" }
+      ],
+      "skill_gaps": [
+        "Network security fundamentals — firewalls, VPNs, NAT, TCP/IP routing",
+        "NGFW concepts — App-ID, User-ID, SSL inspection, security zones",
+        "SASE / SD-WAN architecture",
+        "XSOAR playbook development (Python-based)",
+        "Cloud security posture management (CSPM) via Prisma Cloud"
+      ],
+      "interview_talking_points": [
+        "I understand the identity layer of Zero Trust deeply — when Prisma Access deploys with Okta as the IdP, I've worked extensively on the Okta side of that integration.",
+        "My Okta Workflows experience translates directly to XSOAR playbook thinking: trigger on an event, apply conditional logic, take automated action. The paradigm is identical.",
+        "CySA+ gives me the incident response and threat detection foundation to design meaningful XSOAR playbooks, not just automate for automation's sake.",
+        "Prisma Access enforces policy based on user identity — I can explain exactly how that identity is asserted, verified, and scoped from the Okta side."
+      ],
+      "gap_plan": "Start with the free PAN EDU-110 (Firewall Essentials) to build network security vocabulary. The CC already gave you security fundamentals — now apply them to PAN's firewall/NGFW model. Practice the Okta + Prisma Access joint deployment story, which is your strongest differentiated angle.",
+      "ideal_first_role": "Systems Engineer for SASE/Prisma Access — your identity expertise fills a genuine gap on PAN SE teams where most candidates have network depth but weak IAM knowledge."
+    },
+    {
+      "priority": 4,
+      "slug": "okta",
+      "name": "Okta",
+      "domain": "Identity & Access Management Platform",
+      "tagline": "Identity for everyone.",
+      "brand_color": "#007d74",
+      "match_score": 97,
+      "why_priority": "Highest skills match — every skill transfers directly. With the Okta Certified Professional already earned, you walk in with platform credibility from day one. Listed 4th to encourage broader security exposure first, but an Okta role remains a strong option and an excellent launchpad.",
+      "target_roles": [
+        "Solutions Engineer",
+        "Technical Account Manager (TAM)",
+        "Identity Architect",
+        "Developer Advocate",
+        "Professional Services Consultant"
+      ],
+      "okta_skills_that_transfer": [
+        { "skill": "Okta Certified Professional (earned May 2026)", "relevance": "high", "note": "Platform credential — directly validates the product knowledge every Okta role requires" },
+        { "skill": "Full Okta platform (SSO, MFA, Lifecycle, Workflows)", "relevance": "high", "note": "100% direct transfer — you're applying to work on the platform you've been building with" },
+        { "skill": "OAuth 2.0, OIDC, SAML, SCIM protocols", "relevance": "high", "note": "These protocols are the core of every customer conversation at Okta" },
+        { "skill": "alien-okta-app — FastAPI + Okta REST API integration", "relevance": "high", "note": "Tangible proof of hands-on API experience; rare among non-developer candidates" },
+        { "skill": "CySA+ — security analyst skills", "relevance": "high", "note": "Differentiates you as security-minded, not just an IAM admin — valuable for SE and security-focused TAM roles" },
+        { "skill": "Zero Trust architecture", "relevance": "high", "note": "Okta's core sales narrative — you can speak this fluently and credibly" }
+      ],
+      "earned_certs_relevant": [
+        { "name": "Okta Certified Professional", "month": "May 2026", "relevance": "Core platform credential — most Okta roles expect or require this; you walk in with it already done" },
+        { "name": "CompTIA CySA+", "month": "Nov 2026", "relevance": "Differentiates you as security-first IAM, not just an admin — adds credibility for security-focused SE and architect roles" },
+        { "name": "ISC2 CC", "month": "July 2026", "relevance": "Security fundamentals baseline; shows deliberate commitment to cybersecurity transition beyond just the Okta platform" }
+      ],
+      "certs_to_pursue": [
+        { "name": "Okta Certified Administrator", "priority": "high", "reason": "Next step after Certified Professional; expected for TAM and SE roles" },
+        { "name": "Okta Certified Developer", "priority": "high", "reason": "Validates API/integration skills; strong differentiator for SE and Developer Advocate roles" }
+      ],
+      "skill_gaps": [
+        "Enterprise deployment patterns — large-scale orgs, multi-tenant architectures",
+        "Customer-facing communication — translating complexity for executive audiences",
+        "Competitive differentiation — Okta vs. Entra ID, Ping Identity, ForgeRock",
+        "Okta Customer Identity (CIAM) — consumer use cases vs. workforce use cases"
+      ],
+      "interview_talking_points": [
+        "I earned the Okta Certified Professional in May 2026 and followed it with ISC2 CC and CySA+ — I'm building a full security foundation, not just an IAM specialty.",
+        "I built alien-okta-app: a FastAPI application using the Okta REST API for group eligibility checking, JWT claim minting, and human verification. I've worked at the API level, not just the admin console.",
+        "Three certifications in one year (Okta, CC, CySA+) while building a real integration project shows the kind of self-directed learning pace Okta's SE and TAM teams want.",
+        "I understand the Okta customer journey from the outside — I've been that person deploying and integrating the platform. That customer empathy is directly useful in TAM and SE roles."
+      ],
+      "gap_plan": "Complete Okta Certified Administrator and Developer (available through What's Next). Build an advanced demo org with Workflows, OIN apps, and a CIAM use case to show breadth. Research Entra ID positioning to be ready for competitive questions.",
+      "ideal_first_role": "Solutions Engineer or Developer Advocate — your combination of platform cert, real API project, and broader security certs (CC + CySA+) is an unusually strong and differentiated narrative."
+    }
+  ]
+}
